@@ -46,6 +46,23 @@ export function signIn(user: User): void {
   session.set(user);
 }
 
+const sampleAccounts: (User & { password: string })[] = [
+  { name: "Anna Lindqvist", email: "anna@roombook.test", password: "anna123", role: "employee" },
+  { name: "Ben Okafor", email: "ben@roombook.test", password: "ben123", role: "employee" },
+  { name: "Priya Shah", email: "priya@roombook.test", password: "priya123", role: "admin" },
+];
+
+/** Checks an email and password against the sample accounts and signs in on a match. */
+export function signInWithPassword(email: string, password: string): boolean {
+  const match = sampleAccounts.find(
+    (a) => a.email === email.trim().toLowerCase() && a.password === password,
+  );
+  if (!match) return false;
+  const { password: _unused, ...user } = match;
+  signIn(user);
+  return true;
+}
+
 export function signOut(): void {
   session.set(null);
 }
